@@ -21,26 +21,25 @@
     <!-- Two pools: the hero frames are CORS fetches (WebGL textures), everything else is not. -->
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
     <link rel="preconnect" href="https://res.cloudinary.com" />
-    <!-- Responsive hero preload: imagesrcset/imagesizes match the <img> below exactly,
-         so the browser fetches ONE width and reuses it for the boot image and the React hero. -->
+    <!-- Hero preload: same URL and CORS mode as the boot <img> below and the React hero,
+         so the browser fetches the first frame ONCE. It is a local file (public/photos),
+         so there is no srcset; if it moves to Cloudinary, restore the matching srcsets. -->
     <link
       rel="preload"
       as="image"
       crossorigin="anonymous"
       fetchpriority="high"
-      href="https://res.cloudinary.com/dvbnkndyc/image/upload/f_auto,q_auto:best,w_2048/foreverknots/hero-veil.jpg"
-      imagesizes="100vw"
-      imagesrcset="
-        https://res.cloudinary.com/dvbnkndyc/image/upload/f_auto,q_auto:best,w_768/foreverknots/hero-veil.jpg 768w,
-        https://res.cloudinary.com/dvbnkndyc/image/upload/f_auto,q_auto:best,w_1080/foreverknots/hero-veil.jpg 1080w,
-        https://res.cloudinary.com/dvbnkndyc/image/upload/f_auto,q_auto:best,w_1440/foreverknots/hero-veil.jpg 1440w,
-        https://res.cloudinary.com/dvbnkndyc/image/upload/f_auto,q_auto:best,w_1920/foreverknots/hero-veil.jpg 1920w,
-        https://res.cloudinary.com/dvbnkndyc/image/upload/f_auto,q_auto:best,w_2048/foreverknots/hero-veil.jpg 2048w"
+      href="/photos/aman-bharti-hero.jpg"
     />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300..500;1,300..500&family=Jost:wght@300..600&display=swap" rel="stylesheet" />
-    <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/dvbnkndyc/image/upload/c_fill,w_32,h_32/foreverknots/logo.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="https://res.cloudinary.com/dvbnkndyc/image/upload/c_fill,w_192,h_192/foreverknots/logo.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="https://res.cloudinary.com/dvbnkndyc/image/upload/c_fill,w_180,h_180/foreverknots/logo.png" />
+    <!-- Favicon: the dancing couple from the brand card, set in a round badge
+         (generated from the client's card art; transparent corners). iOS masks
+         its own rounded square, so the touch icon is the full square, no circle. -->
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <style>
       /* Critical: paint the first hero frame before the JS bundle boots, so LCP no
@@ -90,18 +89,12 @@
     <img
       id="boot-hero"
       class="boot-hero"
-      alt="Bride beneath a red veil, glowing in candlelight"
+      alt="A couple holding hands, perfectly still, as a car streaks past the arches of Colaba"
       crossorigin="anonymous"
       fetchpriority="high"
       decoding="sync"
-      sizes="100vw"
-      src="https://res.cloudinary.com/dvbnkndyc/image/upload/f_auto,q_auto:best,w_2048/foreverknots/hero-veil.jpg"
-      srcset="
-        https://res.cloudinary.com/dvbnkndyc/image/upload/f_auto,q_auto:best,w_768/foreverknots/hero-veil.jpg 768w,
-        https://res.cloudinary.com/dvbnkndyc/image/upload/f_auto,q_auto:best,w_1080/foreverknots/hero-veil.jpg 1080w,
-        https://res.cloudinary.com/dvbnkndyc/image/upload/f_auto,q_auto:best,w_1440/foreverknots/hero-veil.jpg 1440w,
-        https://res.cloudinary.com/dvbnkndyc/image/upload/f_auto,q_auto:best,w_1920/foreverknots/hero-veil.jpg 1920w,
-        https://res.cloudinary.com/dvbnkndyc/image/upload/f_auto,q_auto:best,w_2048/foreverknots/hero-veil.jpg 2048w"
+      style="object-position: 48% 50%"
+      src="/photos/aman-bharti-hero.jpg"
     />
     <div id="boot-cover" class="boot-cover" aria-hidden="true"></div>
     <script>

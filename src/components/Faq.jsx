@@ -5,6 +5,7 @@ import SplitWords from './SplitWords';
 import Reveal from './Reveal';
 import { waLink } from '../utils/whatsapp';
 import { EXPO } from '../utils/motion';
+import Develop from './Develop';
 
 function FaqItem({ q, a, open, onToggle, i }) {
   const id = `faq-${i}`;
@@ -51,6 +52,16 @@ export default function Faq() {
               Ask us on WhatsApp
             </a>
           </Reveal>
+          <Develop
+            className="faq__photo"
+            name="hero-courtyard"
+            alt="A couple framed by the arch of a heritage mansion's courtyard"
+            sizes="(max-width: 900px) 92vw, 30vw"
+            widths={[480, 768, 1080]}
+            fill
+            ar="4:5"
+            delay={0.2}
+          />
         </div>
 
         <Reveal className="faq__list" delay={0.1}>

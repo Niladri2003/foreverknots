@@ -4,6 +4,15 @@
 // each frame matches its photo exactly (no crop). Regenerate after adding
 // images: `sips -g pixelWidth -g pixelHeight <file>` → width/height.
 export const PHOTO_RATIOS = {
+  '/photos/aman-bharti-01.jpg': 0.667,
+  '/photos/aman-bharti-02.jpg': 1.705,
+  '/photos/aman-bharti-03.jpg': 0.667,
+  '/photos/aman-bharti-04.jpg': 0.711,
+  '/photos/aman-bharti-05.jpg': 1.5,
+  '/photos/aman-bharti-06.jpg': 0.667,
+  '/photos/aman-bharti-07.jpg': 0.721,
+  '/photos/aman-bharti-08.jpg': 0.667,
+  '/photos/aman-bharti-hero.jpg': 1.516,
   '/photos/arnab-swagata-01.jpg': 1.5,
   '/photos/arnab-swagata-02.jpg': 0.66,
   '/photos/arnab-swagata-03.jpg': 0.623,

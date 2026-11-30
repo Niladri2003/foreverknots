@@ -36,6 +36,13 @@
   line-height: 1;
 }
 .nav__brand svg { color: var(--gild); }
+.nav__badge {
+  width: 36px; height: 36px;
+  flex: none;
+  border-radius: 50%;
+  /* lifts the beige disc off a light hero frame and the dark bar alike */
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--gild) 45%, transparent), 0 4px 14px -6px rgba(0, 0, 0, 0.5);
+}
 .nav__links { display: flex; gap: 36px; font-size: var(--t-s); }
 .nav__right { justify-self: end; display: flex; align-items: center; gap: 22px; }
 .nav__cta { min-height: 44px; padding: 0 22px; font-size: 14px; }
@@ -71,7 +78,6 @@
 }
 .menu__top { display: flex; justify-content: space-between; align-items: center; }
 .menu__brand { display: inline-flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 23px; font-weight: 500; }
-.menu__brand svg { color: var(--zari); }
 .menu__close { font-size: var(--t-s); padding: 10px 0; }
 .menu__body {
   display: grid;
@@ -217,7 +223,7 @@ html.has-cursor :is(input[type="text"], input[type="email"], input[type="tel"], 
   padding-bottom: clamp(64px, 8vw, 120px);
 }
 .foot__intro { display: grid; gap: 28px; align-content: start; }
-.foot__intro svg { color: var(--gild); }
+.foot__badge { width: 56px; height: 56px; }
 .foot__line { font-size: var(--t-xl); line-height: 1.2; max-width: 22ch; }
 .foot__col ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
 .foot__col li { font-size: var(--t-m); }

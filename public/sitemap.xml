@@ -11,6 +11,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://foreverknots.studio/stories/aman-bharti</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://foreverknots.studio/stories/yujanti-subham</loc>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>

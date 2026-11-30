@@ -213,17 +213,19 @@ export default function WeddingDay() {
               ref={(el) => { figs.current[i] = el; }}
             >
               {narrow && <Chapter beat={d} i={i} />}
-              <Develop
-                name={d.photo}
-                alt={d.alt}
-                className="day__img"
-                sizes="(max-width: 768px) 90vw, 40vw"
-                widths={[480, 768, 1080, 1440]}
-                q="auto:good"
-                fill={!d.photo.startsWith('/')}
-                ar="4:5"
-                amount={0.2}
-              />
+              <div className="day__mount">
+                <Develop
+                  name={d.photo}
+                  alt={d.alt}
+                  className="day__img"
+                  sizes="(max-width: 768px) 90vw, 40vw"
+                  widths={[480, 768, 1080, 1440]}
+                  q="auto:good"
+                  fill={!d.photo.startsWith('/')}
+                  ar="4:5"
+                  amount={0.2}
+                />
+              </div>
             </figure>
           ))}
         </div>

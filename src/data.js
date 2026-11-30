@@ -5,6 +5,9 @@
 // captions had drifted onto the wrong photograph. Places are only as specific
 // as the frame itself shows.
 export const PHOTOS = [
+  { id: "/photos/aman-bharti-01.jpg", cat: "prewed", title: "Eyes Closed, Cheek to Cheek", place: "Colaba, Mumbai", year: "2026", ratio: 0.667, aspect: "portrait" },
+  { id: "/photos/aman-bharti-02.jpg", cat: "prewed", title: "Beneath the Arches",          place: "Colaba, Mumbai", year: "2026", ratio: 1.705, aspect: "landscape" },
+  { id: "/photos/aman-bharti-03.jpg", cat: "prewed", title: "She Walks, He Waits",         place: "Colaba, Mumbai", year: "2026", ratio: 0.667, aspect: "portrait" },
   { id: "p05", cat: "candid",   title: "The Haldi, Danced",     place: "Kolkata, West Bengal",       year: "2024", ratio: 1.463, aspect: "landscape" },
   { id: "p18", cat: "prewed",   title: "Quiet Spectator",        place: "Hooghly riverside",          year: "2024", ratio: 1.500, aspect: "landscape" },
   { id: "p15", cat: "detail",   title: "The Ring, Up Close",     place: "Kolkata",                    year: "2024", ratio: 1.500, aspect: "landscape" },
@@ -40,6 +43,9 @@ export const FILTERS = [
 ];
 
 export const HERO_SLIDES = [
+  // Aman & Bharti, Colaba (Nov 2026): served from public/photos, so the boot
+  // image in index.html points at the same file (and focus). Keep them in sync.
+  { id: "/photos/aman-bharti-hero.jpg", focus: "48% 50%", alt: "A couple holding hands, perfectly still, as a car streaks past the arches of Colaba" },
   { id: "hero-veil",      alt: "Bride beneath a red veil, glowing in candlelight" },
   { id: "hero-bride",     alt: "Bride in a red Banarasi saree and gold jewellery", focus: "50% 17%" },
   { id: "hero-courtyard", portrait: "hero-courtyard-portrait", portraitOpts: { pad: true, ar: "0.57" }, alt: "Couple on the steps of a North Kolkata heritage mansion" },
@@ -47,6 +53,42 @@ export const HERO_SLIDES = [
 ];
 
 export const STORIES = [
+  // Aman & Bharti — Mumbai pre-wedding from the client's "edited A & B" Drive
+  // folder (shot 30 Oct 2026 per EXIF). Local passthrough like the others;
+  // aman-bharti-hero.jpg is also hero slide 1 and aman-bharti-01.jpg is
+  // Selected Frames no. 1. The "Serendipity" PNGs in that folder are Instagram
+  // carousel layouts, deliberately not used.
+  // TODO(client): confirm the narrative below — drafted from the frames.
+  {
+    id: "aman-bharti",
+    couple: "Aman & Bharti",
+    place: "Colaba, Mumbai",
+    when: "October 2026",
+    type: "Pre-Wedding",
+    cover: "/photos/aman-bharti-02.jpg",
+    excerpt: "An afternoon on the streets of Colaba: the old arches, the traffic that never stops, the sea wall at the Gateway, and two people who kept stopping for each other.",
+    facts: [
+      ["Couple", "Aman & Bharti"],
+      ["Place",  "Colaba, Mumbai"],
+      ["Season", "October 2026"],
+      ["Type",   "Pre-Wedding · City Portraits"],
+    ],
+    narrative: [
+      "Mumbai does not slow down for anyone, and Aman and Bharti never asked it to. We spent the afternoon walking Colaba, under the old stone arches where the traffic slides past close enough to feel, and we let the city move while they stood still. A car blurs by, a crowd crosses, and the two of them are the only fixed point in the frame.",
+      "Then down to the sea wall by the Gateway, where the haze turns the harbour soft and the boats sit waiting. She laughed, he pulled her in, and somewhere between the arches and the water the posing stopped and they simply forgot we were there. We finished on an old iron stairwell tucked off the street: quiet, a little hidden, very them.",
+    ],
+    gallery: [
+      "/photos/aman-bharti-02.jpg",
+      "/photos/aman-bharti-03.jpg",
+      "/photos/aman-bharti-hero.jpg",
+      "/photos/aman-bharti-01.jpg",
+      "/photos/aman-bharti-04.jpg",
+      "/photos/aman-bharti-05.jpg",
+      "/photos/aman-bharti-06.jpg",
+      "/photos/aman-bharti-07.jpg",
+      "/photos/aman-bharti-08.jpg",
+    ],
+  },
   {
     // Real photos wired in from the "yuganti & Shubham" folder — the existing
     // narrative already matched (Hooghly, sunflowers, the Howrah).
@@ -248,7 +290,7 @@ export const TESTIMONIALS = [
 
 /* The homepage exhibition: nine frames hung left to right. Order is chosen for
  * rhythm (portrait / landscape / colour temperature), not chronology. */
-export const SELECTS = ["p06", "p05", "p13", "p17", "p03", "p01", "p24", "p12", "p20"];
+export const SELECTS = ["/photos/aman-bharti-01.jpg", "p06", "p05", "p13", "p17", "p03", "p01", "p24", "p12", "p20"];
 
 /* The manifesto, lit word by word on scroll. [id] tokens become small inline
  * photographs set into the sentence. */

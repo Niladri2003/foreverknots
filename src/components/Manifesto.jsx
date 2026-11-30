@@ -1,7 +1,6 @@
 import { useRef, useMemo } from 'react';
 import { m, useScroll, useReducedMotion } from 'motion/react';
 import CloudImage from './CloudImage';
-import RingsMark from './RingsMark';
 import { MANIFESTO } from '../data';
 import { useRange } from '../utils/motion';
 
@@ -51,7 +50,7 @@ export default function Manifesto() {
           })}
         </p>
         <div className="mf__by">
-          <RingsMark size={34} />
+          <img className="nav__badge mf__badge" src="/photos/brand-badge.png" alt="" width="40" height="40" loading="lazy" decoding="async" />
           <div>
             <div className="mf__name">{MANIFESTO.by}</div>
             <div className="label">{MANIFESTO.role}</div>

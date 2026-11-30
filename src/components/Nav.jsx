@@ -4,7 +4,6 @@ import { useLocation } from 'react-router-dom';
 import { useScrollSection } from '../hooks/useScrollSection';
 import { useBodyLock } from '../hooks/useBodyLock';
 import { useFocusTrap } from '../hooks/useFocusTrap';
-import RingsMark from './RingsMark';
 import CloudImage from './CloudImage';
 import { EASE, EXPO, SILK } from '../utils/motion';
 import { INFO } from '../data';
@@ -52,7 +51,7 @@ function MenuOverlay({ go, onClose }) {
       data-lenis-prevent
     >
       <div className="menu__top">
-        <span className="menu__brand"><RingsMark size={30} /> foreverknots</span>
+        <span className="menu__brand"><img className="nav__badge" src="/photos/brand-badge.png" alt="" width="36" height="36" decoding="async" /> foreverknots</span>
         <button className="menu__close" onClick={onClose}>
           <span className="roll"><span>Close</span><span aria-hidden="true">Close</span></span>
         </button>
@@ -162,7 +161,10 @@ export default function Nav({ onJump, onRoute, ready }) {
         transition={{ opacity: { duration: 1.2, delay: ready ? 0.6 : 0 }, y: { duration: 0.6, ease: EASE } }}
       >
         <button className="nav__brand" onClick={() => go({ type: 'section', id: 'home' })} aria-label="foreverknots, back to the top">
-          <RingsMark size={30} />
+          {/* the round couple badge (same art as the favicon); also in the menu
+              header, the footer and the manifesto signature. The preloader and
+              page transition keep the gold RingsMark (it draws itself on). */}
+          <img className="nav__badge" src="/photos/brand-badge.png" alt="" width="36" height="36" decoding="async" />
           <span>foreverknots</span>
         </button>
         <nav className="nav__links" aria-label="Primary">
