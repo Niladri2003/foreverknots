@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { m, AnimatePresence, useInView, useReducedMotion } from 'motion/react';
 import { TESTIMONIALS, STORIES } from '../data';
 import { EXPO, EASE } from '../utils/motion';
+import { useGo } from './Transition';
 
 const INTERVAL = 8000;
 
@@ -17,6 +18,7 @@ const split = (attr) => {
  * out of a soft blur, one after another; the couple's names below double as
  * the controls, each with a hairline that fills while its quote is shown. */
 export default function Voices() {
+  const go = useGo();
   const [i, setI] = useState(0);
   const [held, setHeld] = useState(false);
   const ref = useRef(null);
@@ -124,6 +126,13 @@ export default function Voices() {
             );
           })}
         </div>
+
+        <p className="voices__more">
+          <span>Did we photograph your wedding?</span>
+          <button className="tlink tlink--on" onClick={() => go('/review')}>
+            Leave us a review on Google
+          </button>
+        </p>
       </div>
     </section>
   );
