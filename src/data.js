@@ -454,7 +454,7 @@ export const INFO = {
   instagram: "https://www.instagram.com/forever_knots__/",
   instagramHandle: "@forever_knots__",
   facebook: "https://www.facebook.com/profile.php?id=100092252460962",
-  hours: "Mon-Sat · 11:00 - 19:00 IST",
+  hours: "Every day · 10:00 - 20:00 IST",
   // Opens Google's "rate and review" box for our Business Profile (place id
   // ChIJjcguXnKF90oReSBY-qjeU8c). Google only takes reviews written on Google
   // by a signed-in account, so the site links here rather than collecting them.

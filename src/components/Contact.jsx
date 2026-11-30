@@ -148,9 +148,9 @@ export default function Contact() {
             <dl>
               <div><dt className="label">Studio</dt><dd>{INFO.basedIn}</dd></div>
               <div><dt className="label">Weddings</dt><dd>Across India</dd></div>
-              <div><dt className="label">Email</dt><dd><a className="tlink" href={`mailto:${INFO.email}`}>{INFO.email}</a></dd></div>
+              <div><dt className="label">Email</dt><dd><a className="tlink" href={`mailto:${INFO.email}`}>{INFO.email.split('@')[0]}@<wbr />{INFO.email.split('@')[1]}</a></dd></div>
               <div><dt className="label">Phone</dt><dd><a className="tlink" href={`tel:+${INFO.phone.replace(/\D/g, '')}`}>{INFO.phone}</a></dd></div>
-              <div><dt className="label">Hours</dt><dd>Monday to Saturday, 11 am to 7 pm IST</dd></div>
+              <div><dt className="label">Hours</dt><dd>Every day, 10 am to 8 pm IST</dd></div>
             </dl>
             <div className="contact__social">
               <a className="tlink" href={INFO.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>

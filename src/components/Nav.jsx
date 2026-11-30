@@ -110,7 +110,7 @@ function MenuOverlay({ go, onClose }) {
         exit={{ opacity: 0 }}
         transition={{ delay: 0.7, duration: 0.8 }}
       >
-        <a className="tlink" href={`mailto:${INFO.email}`}>{INFO.email}</a>
+        <a className="tlink" href={`mailto:${INFO.email}`}>{INFO.email.split('@')[0]}@<wbr />{INFO.email.split('@')[1]}</a>
         <a className="tlink" href={waLink(INFO.phone, WA)} target="_blank" rel="noreferrer">WhatsApp</a>
         <a className="tlink" href={INFO.instagram} target="_blank" rel="noreferrer">Instagram</a>
         <a className="tlink" href={INFO.facebook} target="_blank" rel="noreferrer">Facebook</a>
