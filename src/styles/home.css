@@ -88,8 +88,6 @@
   color: rgba(241, 233, 223, 0.82);
 }
 .hero__meta-in { display: grid; justify-items: end; gap: 14px; text-align: right; }
-.hero__caption { min-height: 1.4em; max-width: 30ch; }
-.hero__caption .caption { color: rgba(241, 233, 223, 0.78); display: inline-block; }
 .hero__dial { display: flex; align-items: center; gap: 14px; font-size: 13px; letter-spacing: 0.04em; color: rgba(241, 233, 223, 0.8); font-variant-numeric: tabular-nums; }
 .hero__track { position: relative; width: 120px; height: 1px; background: rgba(241, 233, 223, 0.22); overflow: hidden; }
 .hero__progress { position: absolute; inset: 0; background: var(--zari); transform-origin: left center; }
@@ -116,7 +114,6 @@
   .hero__name--r { right: 8%; left: auto; bottom: 3%; }
   .hero__content { grid-template-columns: 1fr; bottom: clamp(24px, 5vh, 40px); }
   .hero__meta-in { justify-items: start; text-align: left; }
-  .hero__caption { display: none; }
   .hero__cue { display: none; }
   .hero__tag { display: none; }
   .hero__frame { margin: -10px; }
@@ -141,7 +138,7 @@
 }
 .mf__pill img { width: 100%; height: 100%; object-fit: cover; }
 .mf__by { display: flex; align-items: center; gap: 18px; margin-top: clamp(44px, 5vw, 80px); }
-.mf__by svg { color: var(--gild); }
+.mf__badge { width: 40px; height: 40px; }
 .mf__name { font-family: var(--serif); font-style: italic; font-size: var(--t-l); line-height: 1.2; }
 
 /* SELECTED FRAMES ------------------------------------------------------- */
@@ -325,7 +322,39 @@
 .day__fig { margin: 0; width: min(78%, 560px); }
 .day__fig--l { justify-self: start; }
 .day__fig--r { justify-self: end; }
-.day__img { aspect-ratio: 4 / 5; overflow: hidden; background: rgba(0, 0, 0, 0.2); }
+/* Each chapter's photograph is mounted like the founder's portrait: a mat
+ * inside a zari hairline, a second hairline floating just outside, a soft
+ * shadow and vignette. The mat is a translucent dark wash rather than a fixed
+ * colour, because the sky behind it changes with every chapter (night,
+ * morning, noon, evening); this way the mount always belongs to the hour. */
+.day__mount {
+  position: relative;
+  padding: clamp(10px, 1vw, 16px);
+  background: linear-gradient(160deg, rgba(19, 11, 10, 0.28), rgba(19, 11, 10, 0.5));
+  border: 1px solid color-mix(in oklab, var(--zari) 65%, transparent);
+  box-shadow:
+    0 50px 90px -40px rgba(0, 0, 0, 0.7),
+    0 20px 40px -20px rgba(0, 0, 0, 0.45);
+}
+.day__mount::before {
+  content: '';
+  position: absolute; inset: calc(-1 * clamp(7px, 0.7vw, 11px));
+  border: 1px solid color-mix(in oklab, var(--zari) 26%, transparent);
+  pointer-events: none;
+}
+.day__img {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.2);
+  outline: 1px solid color-mix(in oklab, var(--zari) 32%, transparent);
+}
+.day__img::after {
+  content: '';
+  position: absolute; inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 60px 8px rgba(19, 11, 10, 0.4);
+}
 
 @media (max-width: 768px) {
   .day__head { grid-template-columns: 1fr; gap: 28px; }
@@ -333,8 +362,9 @@
   .day__panel { position: relative; height: auto; padding-top: 64px; }
   .day__photos { padding: 32px 0 0; gap: 96px; }
   .day__fig { width: 100%; display: grid; gap: 28px; }
-  .day__fig--r .day__img { margin-left: 12%; }
-  .day__fig--l .day__img { margin-right: 12%; }
+  .day__fig--r .day__mount { margin-left: 12%; }
+  .day__fig--l .day__mount { margin-right: 12%; }
+  .day__mount::before { inset: -6px; }
   .day__name { font-size: clamp(40px, 12vw, 64px); }
 }
 
@@ -465,19 +495,47 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(48px, 7vw, 128px);
-  align-items: center;
+  align-items: start;
 }
-.studio__media { position: relative; padding-bottom: 14%; }
-.studio__big { width: 80%; aspect-ratio: 4 / 5; overflow: hidden; background: var(--garnet-2); }
-.studio__small {
-  position: absolute; right: 0; bottom: 0;
-  width: 42%;
-  padding: clamp(8px, 0.8vw, 12px);
-  background: var(--pearl);
-  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.55);
+.studio__media { margin: 0; position: sticky; top: clamp(72px, 12vh, 140px); }
+/* The founder's portrait, mounted: a deep garnet mat inside a zari hairline,
+ * with a second hairline floating just outside it, like a gilt frame's edge.
+ * Height is capped so the whole portrait fits on screen while it is pinned. */
+.studio__big {
+  position: relative;
+  width: min(88%, calc((100svh - 220px) * 1440 / 2019 + 2 * clamp(12px, 1.2vw, 20px)));
+  padding: clamp(12px, 1.2vw, 20px);
+  background: linear-gradient(160deg, var(--garnet-2), color-mix(in oklab, var(--garnet-2) 60%, #000));
+  border: 1px solid color-mix(in oklab, var(--gild) 70%, transparent);
+  box-shadow:
+    0 50px 90px -40px rgba(0, 0, 0, 0.75),
+    0 20px 40px -20px rgba(0, 0, 0, 0.5);
 }
-.studio__small > div { aspect-ratio: 1; overflow: hidden; }
+.studio__big::before {
+  content: '';
+  position: absolute; inset: calc(-1 * clamp(8px, 0.8vw, 12px));
+  border: 1px solid color-mix(in oklab, var(--gild) 28%, transparent);
+  pointer-events: none;
+}
+.studio__photo {
+  position: relative;
+  aspect-ratio: 1440 / 2019;
+  overflow: hidden;
+  background: var(--night);
+  outline: 1px solid color-mix(in oklab, var(--gild) 35%, transparent);
+  outline-offset: 0;
+}
+/* a soft vignette so the photo's edges settle into the mat */
+.studio__photo::after {
+  content: '';
+  position: absolute; inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 60px 10px rgba(19, 11, 10, 0.45);
+}
+.studio__cap { margin-top: clamp(22px, 2vw, 30px); }
+.studio__eyebrow { text-transform: uppercase; letter-spacing: 0.22em; color: var(--gild); margin-bottom: 20px; }
 .studio__body h2 { margin-bottom: clamp(32px, 4vw, 56px); }
+.studio__title { font-size: clamp(40px, 4.8vw, 84px); line-height: 1; max-width: 12em; }
 .studio__copy > p { max-width: 50ch; color: color-mix(in oklab, var(--fg) 86%, transparent); }
 .studio__copy > p + p { margin-top: 1.1em; }
 .studio__copy > .studio__lede {
@@ -488,13 +546,24 @@
   max-width: 22em;
   margin-bottom: 1.5em;
 }
-.studio__copy > .studio__tally { font-family: var(--serif); font-size: var(--t-l); color: var(--fg); }
-.count { font-variant-numeric: lining-nums tabular-nums; color: var(--gild); }
-.studio__copy > .studio__sign { margin-top: 2.6em; display: grid; gap: 6px; }
+.studio__copy > .studio__pull {
+  font-family: var(--serif);
+  font-size: var(--t-l);
+  line-height: 1.3;
+  color: var(--fg);
+  margin: 1.6em 0;
+  padding-left: 1em;
+  border-left: 1px solid var(--gild);
+}
+.studio__copy > .studio__motto { margin-top: 1.8em; font-size: var(--t-l); color: var(--gild); }
+.studio__copy > .studio__sign { margin-top: 2.2em; display: grid; gap: 6px; }
 .studio__sig { font-size: var(--t-2xl); line-height: 1; color: var(--fg); }
 
 @media (max-width: 900px) {
   .studio__grid { grid-template-columns: 1fr; }
+  .studio__media { position: relative; top: auto; }
+  .studio__big { width: 100%; }
+  .studio__big::before { inset: -6px; }
 }
 
 /* VOICES ---------------------------------------------------------------- */
@@ -569,6 +638,27 @@
 .faq__side { position: sticky; top: 16vh; display: grid; gap: 30px; }
 .faq__aside { font-size: var(--t-m); color: var(--mute); }
 .faq__aside a { color: var(--fg); }
+/* the courtyard couple, filling the quiet column while the questions scroll.
+ * Cut to an arch that echoes the mansion's own, and dissolved at the sides
+ * and foot into the pearl ground, so it reads as a window in the page rather
+ * than a print laid on it. Sized from the viewport so the pinned column never
+ * runs off screen. */
+.faq__photo {
+  width: min(82%, calc((100svh - 16vh - 340px) * 4 / 5));
+  min-width: 220px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  margin-top: clamp(10px, 2vw, 30px);
+  border-radius: 999px 999px 0 0;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+    linear-gradient(to bottom, #000 62%, transparent);
+  -webkit-mask-composite: source-in;
+          mask-image:
+    linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+    linear-gradient(to bottom, #000 62%, transparent);
+          mask-composite: intersect;
+}
 .faq__list { border-top: 1px solid var(--line); }
 .faq__item { border-bottom: 1px solid var(--line); }
 .faq__item h3 { margin: 0; }
@@ -604,6 +694,7 @@
 @media (max-width: 900px) {
   .faq__grid { grid-template-columns: 1fr; }
   .faq__side { position: relative; top: 0; }
+  .faq__photo { width: 100%; margin-top: 0; }
 }
 
 /* FEED ------------------------------------------------------------------ */

@@ -1,7 +1,6 @@
 import { m } from 'motion/react';
 import { INFO } from '../data';
 import { waLink } from '../utils/whatsapp';
-import RingsMark from './RingsMark';
 import { EXPO } from '../utils/motion';
 
 const WORD = 'foreverknots';
@@ -14,10 +13,10 @@ export default function Foot({ onJump, onRoute, onTop }) {
       <div className="wrap">
         <div className="foot__top">
           <div className="foot__intro">
-            <RingsMark size={52} />
+            <img className="nav__badge foot__badge" src="/photos/brand-badge.png" alt="" width="56" height="56" loading="lazy" decoding="async" />
             <p className="foot__line display">
-              Wedding photography for the knot you tie once. Based in Kolkata,
-              travelling across India since 2020.
+              Wedding photography for the knot you tie once, wherever in India
+              you tie it. Since 2020.
             </p>
           </div>
           <nav className="foot__col" aria-label="Site">

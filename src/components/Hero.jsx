@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import {
-  m, AnimatePresence, useScroll, useMotionTemplate, useInView, useReducedMotion,
+  m, useScroll, useMotionTemplate, useInView, useReducedMotion,
 } from 'motion/react';
 import HeroStage from './HeroStage';
 import SplitWords from './SplitWords';
@@ -54,8 +54,6 @@ export default function Hero({ ready }) {
   const botY = useRange(p, [0.1, end], narrow ? ['-10vh', '0vh'] : ['0vh', '0vh']);
   const tagOpacity = useRange(p, [0.6, 0.9], [0, 1]);
 
-  const slide = HERO_SLIDES[idx];
-
   return (
     <section id="home" className="hero" ref={ref} data-tone="garnet">
       <div className="hero__sticky" ref={stickyRef}>
@@ -94,7 +92,7 @@ export default function Hero({ ready }) {
               animate={ready ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 1.4, ease: EXPO, delay: 1.05 }}
             >
-              Wedding photography, based in Kolkata and travelling across India.
+              Wedding photography across India, wherever your celebration takes us.
             </m.p>
           </m.div>
 
@@ -105,20 +103,6 @@ export default function Hero({ ready }) {
             animate={ready ? { opacity: 1 } : {}}
             transition={{ duration: 1.6, delay: 1.3 }}
           >
-            <div className="hero__caption" aria-live="off">
-              <AnimatePresence mode="wait" initial={false}>
-                <m.span
-                  key={slide.id}
-                  className="caption"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.8, ease: EXPO }}
-                >
-                  {slide.alt}
-                </m.span>
-              </AnimatePresence>
-            </div>
             <div className="hero__dial" aria-hidden="true">
               <span>{String(idx + 1).padStart(2, '0')}</span>
               <span className="hero__track">
