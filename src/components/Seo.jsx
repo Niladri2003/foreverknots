@@ -14,7 +14,12 @@ const LOGO_URL = 'https://res.cloudinary.com/dvbnkndyc/image/upload/f_auto,q_aut
 const HOME_DESC =
   'Forever Knots (foreverknots) — cinematic wedding photography for Indian weddings, based in Kolkata and travelling across India. Documentary, unhurried, printed on paper. Tying knots since 2020.';
 
-const ogImage = (name) => cld(name, { w: 1200, fill: true, ar: '1.91:1' });
+// Cloudinary rejects "1.91:1" (a ratio's terms must be integers), which made every
+// share image a 400; "1.91" is the decimal form it accepts. Local /photos files are
+// passed through, so they need the site origin to be a usable absolute URL.
+const SHARE_CARD = 'https://foreverknots.studio/og-image.jpg';
+const ogImage = (name) =>
+  name.startsWith('/') ? INFO.site + name : cld(name, { w: 1200, fill: true, ar: '1.91' });
 
 const business = {
   '@context': 'https://schema.org',
@@ -79,7 +84,7 @@ function metaFor(pathname, storyId) {
       description:
         'The full foreverknots archive: pre-weddings, weddings, candid rituals, portraits and details, from Kolkata to Kashmir.',
       path: '/gallery',
-      image: ogImage('hero-couple'),
+      image: SHARE_CARD,
     };
   }
   if (pathname.startsWith('/privacy')) {
@@ -88,14 +93,14 @@ function metaFor(pathname, storyId) {
       description:
         'How foreverknots collects, uses and protects the information you share through this site.',
       path: '/privacy',
-      image: ogImage('hero-couple'),
+      image: SHARE_CARD,
     };
   }
   return {
     title: 'foreverknots · Wedding Photography across India',
     description: HOME_DESC,
     path: '/',
-    image: ogImage('hero-couple'),
+    image: SHARE_CARD,
   };
 }
 
