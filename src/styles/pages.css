@@ -236,8 +236,43 @@
   outline: 1px solid color-mix(in oklab, var(--gild) 35%, transparent);
 }
 .review__photo::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
   box-shadow: inset 0 0 60px 10px rgba(19, 11, 10, 0.45);
+}
+/* Slides stack in the mount. The active one fades in and drifts from 1.08 to
+ * 1 over the whole interval (the hero's slow push); the outgoing one fades
+ * out where it is, then snaps back to 1.08 only once it's invisible. */
+.review__slide {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 1.6s var(--expo), transform 0s linear 1.6s;
+}
+.review__slide.is-on {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 1.6s var(--expo), transform 7.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.review__ticks {
+  list-style: none; padding: 0;
+  margin: clamp(32px, 2.8vw, 42px) 0 0;   /* clears the outer hairline */
+  display: flex; justify-content: center; gap: 8px;
+}
+.review__ticks li {
+  position: relative; width: 30px; height: 1px; overflow: hidden;
+  background: color-mix(in oklab, var(--fg) 22%, transparent);
+}
+.review__ticks li.is-on { background: color-mix(in oklab, var(--gild) 35%, transparent); }
+.review__ticks span {
+  position: absolute; inset: 0; background: var(--gild);
+  transform-origin: left center;
+  animation: review-tick linear forwards;
+}
+@keyframes review-tick { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .review__slide, .review__slide.is-on { transition: none; transform: none; }
 }
 .review__eyebrow { color: var(--gild); }
 .review__title {
