@@ -29,6 +29,7 @@ import { useTone } from './hooks/useTone';
 // exit animations still run.
 const GalleryPage = lazy(() => import('./pages/GalleryPage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
+const ReviewPage = lazy(() => import('./pages/ReviewPage'));
 const Lightbox = lazy(() => import('./components/Lightbox'));
 const StoryModal = lazy(() => import('./components/StoryModal'));
 
@@ -52,7 +53,10 @@ function HomePage({ ready, openLightbox, openStory }) {
 }
 
 const pageOf = (pathname) =>
-  pathname.startsWith('/gallery') ? 'gallery' : pathname.startsWith('/privacy') ? 'privacy' : 'home';
+  pathname.startsWith('/gallery') ? 'gallery'
+    : pathname.startsWith('/privacy') ? 'privacy'
+    : pathname.startsWith('/review') ? 'review'
+    : 'home';
 
 function Site({ reduced }) {
   const lenis = useLenis();
@@ -169,6 +173,14 @@ function Site({ reduced }) {
           element={
             <Suspense fallback={<div aria-hidden="true" style={{ minHeight: '100vh' }} />}>
               <PrivacyPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/review"
+          element={
+            <Suspense fallback={<div aria-hidden="true" style={{ minHeight: '100vh' }} />}>
+              <ReviewPage />
             </Suspense>
           }
         />

@@ -194,3 +194,91 @@
 .legal ul { padding-left: 1.2em; margin: 1em 0; }
 .legal li + li { margin-top: 0.5em; }
 .legal strong { font-weight: 500; color: var(--fg); }
+
+/* REVIEW (/review): the link sent to couples with their photographs. The
+ * photograph hangs in the same gilt mount as the founder's portrait; the copy
+ * sits beside it and leads to the Google review box. */
+.review {
+  min-height: 100svh;
+  display: grid; align-items: center;
+  padding: clamp(110px, 16vh, 170px) 0 clamp(80px, 12vh, 140px);
+  background:
+    radial-gradient(80% 70% at 15% 20%, color-mix(in oklab, var(--garnet-2) 80%, transparent), transparent 70%),
+    var(--bg);
+}
+.review__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(48px, 7vw, 130px);
+  align-items: center;
+}
+.review__media { margin: 0; justify-self: center; width: 100%; }
+.review__mount {
+  position: relative;
+  width: min(100%, calc((100svh - 260px) * 2 / 3 + 2 * clamp(12px, 1.2vw, 20px)));
+  margin: 0 auto;
+  padding: clamp(12px, 1.2vw, 20px);
+  background: linear-gradient(160deg, var(--garnet-2), color-mix(in oklab, var(--garnet-2) 60%, #000));
+  border: 1px solid color-mix(in oklab, var(--gild) 70%, transparent);
+  box-shadow: 0 50px 90px -40px rgba(0, 0, 0, 0.75), 0 20px 40px -20px rgba(0, 0, 0, 0.5);
+}
+.review__mount::before {
+  content: '';
+  position: absolute; inset: calc(-1 * clamp(8px, 0.8vw, 12px));
+  border: 1px solid color-mix(in oklab, var(--gild) 28%, transparent);
+  pointer-events: none;
+}
+.review__photo {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: var(--night);
+  outline: 1px solid color-mix(in oklab, var(--gild) 35%, transparent);
+}
+.review__photo::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 0 60px 10px rgba(19, 11, 10, 0.45);
+}
+.review__eyebrow { color: var(--gild); }
+.review__title {
+  margin-top: 18px;
+  font-size: clamp(42px, 5vw, 88px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  max-width: 11em;
+}
+.review__lede {
+  margin-top: clamp(24px, 2.6vw, 36px);
+  max-width: 34em;
+  font-size: var(--t-m);
+  line-height: 1.7;
+  color: color-mix(in oklab, var(--fg) 82%, transparent);
+}
+.review__steps {
+  list-style: none; padding: 0;
+  margin: clamp(28px, 3vw, 44px) 0 0;
+  display: grid; gap: 0;
+  max-width: 34em;
+}
+.review__steps li {
+  display: grid; grid-template-columns: 3.2em 1fr; align-items: baseline;
+  padding: 16px 0;
+  border-top: 1px solid color-mix(in oklab, var(--gild) 22%, transparent);
+}
+.review__steps li:last-child { border-bottom: 1px solid color-mix(in oklab, var(--gild) 22%, transparent); }
+.review__n { font-style: italic; color: var(--gild); font-size: var(--t-l); }
+.review__step { display: grid; gap: 4px; }
+.review__step strong { font-family: var(--serif); font-weight: 400; font-size: var(--t-l); line-height: 1.25; }
+.review__step span { font-size: var(--t-s); line-height: 1.6; color: var(--mute); }
+.review__cta { margin-top: clamp(32px, 3.4vw, 48px); display: grid; justify-items: start; gap: 14px; }
+.review__cta .btn { min-height: 60px; padding: 0 36px; font-size: var(--t-m); }
+.review__note { color: var(--mute); max-width: 30em; }
+.review__alt { margin-top: clamp(22px, 2.4vw, 32px); font-size: var(--t-s); color: var(--mute); }
+.review__sign { margin-top: clamp(28px, 3vw, 44px); font-style: italic; font-size: var(--t-l); color: color-mix(in oklab, var(--fg) 80%, transparent); }
+@media (max-width: 900px) {
+  .review { padding-top: 104px; }
+  .review__inner { grid-template-columns: 1fr; gap: 56px; }
+  .review__mount { width: min(78%, 360px); }
+  .review__mount::before { inset: -6px; }
+  .review__cta .btn { width: 100%; }
+}

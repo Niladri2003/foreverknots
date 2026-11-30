@@ -87,6 +87,15 @@ function metaFor(pathname, storyId) {
       image: SHARE_CARD,
     };
   }
+  if (pathname.startsWith('/review')) {
+    return {
+      title: 'Review us on Google · foreverknots',
+      description:
+        'Did we photograph your wedding? A few words on Google help the next couple find us. It takes a minute.',
+      path: '/review',
+      image: SHARE_CARD,
+    };
+  }
   if (pathname.startsWith('/privacy')) {
     return {
       title: 'Privacy Policy · foreverknots',

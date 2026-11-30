@@ -38,6 +38,7 @@ export default function Foot({ onJump, onRoute, onTop }) {
               <li><a className="tlink" href={waLink(INFO.phone, WA)} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
               <li><a className="tlink" href={INFO.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
               <li><a className="tlink" href={INFO.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>
+              <li><button className="tlink" onClick={() => onRoute('/review')}>Review us on Google</button></li>
             </ul>
           </div>
         </div>
