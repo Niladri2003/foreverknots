@@ -316,4 +316,5 @@
   .review__mount { width: min(78%, 360px); }
   .review__mount::before { inset: -6px; }
   .review__cta .btn { width: 100%; }
+  .review__steps li { grid-template-columns: 2.6em 1fr; }
 }

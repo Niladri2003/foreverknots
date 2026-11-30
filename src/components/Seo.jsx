@@ -21,11 +21,19 @@ const SHARE_CARD = 'https://foreverknots.studio/og-image.jpg';
 const ogImage = (name) =>
   name.startsWith('/') ? INFO.site + name : cld(name, { w: 1200, fill: true, ar: '1.91' });
 
+const NAMES = ['Forever Knots', 'Foreverknots'];
+// Our Google Business Profile on Maps (the listing's CID, 0xc753dea8fa582079).
+const GOOGLE_MAPS = 'https://www.google.com/maps?cid=14363068453950595193';
+
 const business = {
   '@context': 'https://schema.org',
   '@type': 'Photographer',
   name: INFO.brand,
-  alternateName: 'Forever Knots',
+  // One studio, two spellings: the Google Business Profile, Facebook and
+  // WedMeGood say "Forever Knots", the site and Instagram say "foreverknots".
+  // Listing both (and linking the Maps listing in sameAs) tells Google they
+  // are the same business.
+  alternateName: NAMES,
   description:
     'Cinematic wedding photography studio based in Kolkata, photographing weddings across India. Pre-weddings, wedding days, candid rituals and heirloom albums. Tying knots since 2020.',
   url: INFO.site,
@@ -40,12 +48,14 @@ const business = {
     addressCountry: 'IN',
   },
   areaServed: INFO.serves.map((city) => ({ '@type': 'City', name: city })),
-  sameAs: [INFO.instagram, INFO.facebook],
+  hasMap: GOOGLE_MAPS,
+  sameAs: [GOOGLE_MAPS, INFO.instagram, INFO.facebook],
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
-    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-    opens: '11:00',
-    closes: '19:00',
+    // Keep in step with the Google Business Profile hours (every day, 10:00-20:00).
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '10:00',
+    closes: '20:00',
   },
   priceRange: '₹₹',
 };
@@ -54,7 +64,7 @@ const website = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: INFO.brand,
-  alternateName: 'Forever Knots',
+  alternateName: NAMES,
   url: INFO.site,
 };
 

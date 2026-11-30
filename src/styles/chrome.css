@@ -246,3 +246,23 @@ html.has-cursor :is(input[type="text"], input[type="email"], input[type="tel"], 
   .foot__top { grid-template-columns: 1fr 1fr; }
   .foot__intro { grid-column: 1 / -1; }
 }
+/* Phones: the two link columns get a tighter gutter, links (buttons, which
+ * centre their text by default) read left-aligned on one line where they can,
+ * and the long email address may break rather than run off the screen. */
+.foot__intro { min-width: 0; }
+.foot__line { max-width: min(22ch, 100%); }
+.foot__col { min-width: 0; }
+.foot__col .tlink { text-align: left; }
+.foot__col li { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .foot__top { column-gap: 20px; row-gap: 44px; }
+  .foot__col li { font-size: var(--t-s); }
+}
+
+/* Small phones (iPhone SE / 320-wide Androids): the wordmark and the menu
+ * button no longer fit side by side, so the "Menu" word steps aside. */
+@media (max-width: 380px) {
+  .nav__brand { font-size: 20px; gap: 10px; }
+  .nav__badge { width: 32px; height: 32px; }
+  .nav__menu-word { display: none; }
+}

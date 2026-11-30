@@ -834,9 +834,15 @@
 .letter__sent p { max-width: 42ch; color: color-mix(in oklab, var(--ink) 82%, transparent); }
 
 @media (max-width: 900px) {
-  .contact__grid { grid-template-columns: 1fr; }
+  .contact__grid { grid-template-columns: minmax(0, 1fr); }
   .contact__side { position: relative; top: 0; }
   .contact__seal { display: none; }
+}
+/* "Write to us" never wraps, and at its 44px floor it is ~340px wide: wider
+ * than a 320px phone. On phones it scales with the screen instead (11vw keeps
+ * the one line inside the gutters from 320px up). */
+@media (max-width: 600px) {
+  .contact__title { font-size: min(11vw, 64px); }
 }
 
 /* TOUCH ------------------------------------------------------------------

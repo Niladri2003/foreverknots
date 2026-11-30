@@ -33,7 +33,7 @@ export default function Foot({ onJump, onRoute, onTop }) {
           <div className="foot__col">
             <p className="label">Talk to us</p>
             <ul>
-              <li><a className="tlink" href={`mailto:${INFO.email}`}>{INFO.email}</a></li>
+              <li><a className="tlink" href={`mailto:${INFO.email}`}>{INFO.email.split('@')[0]}@<wbr />{INFO.email.split('@')[1]}</a></li>
               <li><a className="tlink" href={`tel:+${INFO.phone.replace(/\D/g, '')}`}>{INFO.phone}</a></li>
               <li><a className="tlink" href={waLink(INFO.phone, WA)} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
               <li><a className="tlink" href={INFO.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
