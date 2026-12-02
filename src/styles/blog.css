@@ -1,0 +1,150 @@
+/* The blog: an index of guides and the reading page for one. Both sit on
+ * pearl, the paper tone, like the journal and the privacy page. */
+
+/* INDEX ----------------------------------------------------------------- */
+.blog { padding: clamp(150px, 20vh, 220px) 0 var(--s-section); min-height: 100vh; }
+.blog__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 6vw;
+  margin-bottom: clamp(56px, 7vw, 110px);
+}
+.blog__head h1 { line-height: 0.92; letter-spacing: -0.035em; }
+/* room for the descender of the g, which the rising-word mask would clip */
+.blog__head h1 .rw, .post__title .rw { padding-bottom: 0.24em; margin-bottom: -0.24em; }
+.blog__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.blog__item { border-bottom: 1px solid var(--line); }
+.blog__card {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 96px);
+  padding: clamp(28px, 3.4vw, 56px) 0;
+}
+.blog__cover { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--pearl-2); }
+.blog__cover .develop, .blog__cover img { width: 100%; height: 100%; }
+.blog__cover img { object-fit: cover; transition: transform 1.8s var(--expo); }
+.blog__card:hover .blog__cover img { transform: scale(1.04); }
+.blog__text { display: grid; gap: 18px; justify-items: start; }
+.blog__title {
+  font-size: var(--t-2xl);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  max-width: 14em;
+}
+.blog__excerpt {
+  max-width: 44ch;
+  font-size: var(--t-m);
+  line-height: 1.7;
+  color: color-mix(in oklab, var(--fg) 82%, transparent);
+}
+.blog__more { margin-top: 6px; font-size: var(--t-s); }
+
+/* POST ------------------------------------------------------------------ */
+.post { padding: clamp(140px, 19vh, 210px) 0 var(--s-section); min-height: 100vh; }
+.post__head { display: grid; gap: clamp(18px, 2vw, 28px); margin-bottom: clamp(44px, 5vw, 80px); }
+.post__title {
+  font-size: clamp(40px, 6.2vw, 108px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  max-width: 13em;
+}
+.post__standfirst {
+  max-width: 34em;
+  font-family: var(--serif);
+  font-size: clamp(21px, 1.7vw, 25px);
+  line-height: 1.5;
+  color: color-mix(in oklab, var(--fg) 86%, transparent);
+}
+.post__cover { aspect-ratio: 16 / 9; overflow: hidden; background: var(--pearl-2); }
+.post__cover .develop, .post__cover img { width: 100%; height: 100%; }
+.post__cover img { object-fit: cover; }
+
+/* One reading column; photographs and the closing block are allowed wider. */
+.post__body { padding-top: clamp(56px, 7vw, 110px); }
+.post__body > * { max-width: 740px; margin-left: auto; margin-right: auto; }
+.post__p {
+  font-size: clamp(18px, 1.35vw, 20px);
+  line-height: 1.75;
+  color: color-mix(in oklab, var(--fg) 86%, transparent);
+}
+.post__p + .post__p { margin-top: 1.2em; }
+.post__link {
+  color: var(--fg);
+  background: linear-gradient(var(--gild), var(--gild)) left bottom / 100% 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.7s var(--expo);
+}
+.post__link:hover { background-position: right bottom; background-size: 0% 1px; }
+.post__h2 {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 18px;
+  margin-top: clamp(72px, 8vw, 128px);
+  margin-bottom: 0.7em;
+  padding-top: clamp(22px, 2.4vw, 34px);
+  border-top: 1px solid var(--line);
+  font-family: var(--serif);
+  font-size: var(--t-xl);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  scroll-margin-top: 110px;
+}
+.post__h2--plain { grid-template-columns: minmax(0, 1fr); }
+.post__n { font-style: italic; font-size: var(--t-l); color: var(--gild); }
+
+.post__body > .post__photos { max-width: 1180px; }
+.post__photos { display: grid; gap: clamp(12px, 1.6vw, 24px); margin-top: clamp(32px, 4vw, 56px); margin-bottom: clamp(28px, 3.4vw, 48px); }
+/* Two frames share a row at the same height: each column is as wide as its
+ * photograph's ratio, so a portrait and a landscape line up top and bottom. */
+.post__photos--pair { display: flex; align-items: flex-start; }
+.post__photos--pair .post__figure { flex: var(--r, 1) 1 0; min-width: 0; }
+.post__figure { margin: 0; }
+/* A frame on its own never grows taller than most of the screen, so a single
+ * portrait is not blown up to the full width of the page. */
+.post__photos:not(.post__photos--pair) .post__figure { width: min(100%, calc(82vh * var(--r, 1.5))); margin: 0 auto; }
+.post__frame { display: block; width: 100%; overflow: hidden; background: var(--pearl-2); }
+.post__frame .develop img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.8s var(--expo); }
+.post__frame:hover .develop img { transform: scale(1.04); }
+.post__figure figcaption {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 14px;
+  padding-top: 12px;
+}
+.post__cap { font-size: var(--t-m); }
+
+.post__facts dl { margin: 0; border-top: 1px solid var(--line); }
+.post__facts dl > div {
+  display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.post__facts dd { margin: 0; font-family: var(--serif); font-size: clamp(17px, 1.25vw, 19px); line-height: 1.5; }
+
+.post__body > .post__end { max-width: 1180px; }
+.post__end {
+  display: grid; gap: clamp(24px, 3vw, 40px); justify-items: start;
+  margin-top: clamp(80px, 10vw, 150px);
+  padding-top: clamp(40px, 5vw, 72px);
+  border-top: 1px solid var(--line);
+}
+.post__end-line { font-size: var(--t-2xl); line-height: 1.04; letter-spacing: -0.025em; max-width: 16em; }
+.post__end-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
+.post__body > .post__others { max-width: 1180px; }
+.post__others { margin-top: clamp(56px, 7vw, 100px); }
+.post__others ul { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.post__others li { border-bottom: 1px solid var(--line); }
+.post__other { display: block; padding: 22px 0; font-size: var(--t-xl); line-height: 1.1; }
+
+@media (max-width: 900px) {
+  .blog__head { grid-template-columns: 1fr; gap: 24px; }
+  .blog__card { grid-template-columns: 1fr; gap: 22px; }
+}
+@media (max-width: 768px) {
+  .post__cover { aspect-ratio: 4 / 3; }
+  .post__photos--pair { display: grid; }
+  .post__h2 { gap: 12px; }
+  .post__facts dl > div { grid-template-columns: 1fr; gap: 4px; }
+  .post__end-actions .btn { width: 100%; }
+}

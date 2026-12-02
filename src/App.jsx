@@ -30,6 +30,8 @@ import { useTone } from './hooks/useTone';
 const GalleryPage = lazy(() => import('./pages/GalleryPage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const ReviewPage = lazy(() => import('./pages/ReviewPage'));
+const BlogPage = lazy(() => import('./pages/BlogPage'));
+const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
 const Lightbox = lazy(() => import('./components/Lightbox'));
 const StoryModal = lazy(() => import('./components/StoryModal'));
 
@@ -52,8 +54,11 @@ function HomePage({ ready, openLightbox, openStory }) {
   );
 }
 
+// Each blog post counts as its own page, so going from the index to a post (or
+// post to post) lands at the top like any other page change.
 const pageOf = (pathname) =>
-  pathname.startsWith('/gallery') ? 'gallery'
+  pathname.startsWith('/blog') ? `blog${pathname.replace(/\/+$/, '').slice(5)}`
+    : pathname.startsWith('/gallery') ? 'gallery'
     : pathname.startsWith('/privacy') ? 'privacy'
     : pathname.startsWith('/review') ? 'review'
     : 'home';
@@ -181,6 +186,22 @@ function Site({ reduced }) {
           element={
             <Suspense fallback={<div aria-hidden="true" style={{ minHeight: '100vh' }} />}>
               <ReviewPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/blog"
+          element={
+            <Suspense fallback={<div aria-hidden="true" style={{ minHeight: '100vh' }} />}>
+              <BlogPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/blog/:slug"
+          element={
+            <Suspense fallback={<div aria-hidden="true" style={{ minHeight: '100vh' }} />}>
+              <BlogPostPage openLightbox={openLightbox} />
             </Suspense>
           }
         />

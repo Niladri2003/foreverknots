@@ -16,6 +16,7 @@ const BAR = [
   { type: 'section', id: 'stories', label: 'Journal' },
   { type: 'route', to: '/gallery', label: 'Gallery' },
   { type: 'section', id: 'about', label: 'Studio' },
+  { type: 'route', to: '/blog', label: 'Blog' },
 ];
 
 const MENU = [
@@ -24,6 +25,7 @@ const MENU = [
   { type: 'section', id: 'stories', label: 'Journal', photo: '/photos/sudipta-shaheli-01.jpg' },
   { type: 'route', to: '/gallery', label: 'Gallery', photo: 'p01' },
   { type: 'section', id: 'about', label: 'The studio', photo: 'hero-courtyard' },
+  { type: 'route', to: '/blog', label: 'Blog', photo: 'p20' },
   { type: 'section', id: 'faq', label: 'Questions', photo: 'p17' },
   { type: 'section', id: 'contact', label: 'Write to us', photo: 'p13' },
 ];
