@@ -1,3 +1,13 @@
+# foreverknots.studio
+#
+# Every crawler is welcome: search engines, AI assistants, link previews and
+# archives. Nothing on this site is blocked.
+#
+# The photographs are a different matter. Every photograph on this site is
+# the copyright of Forever Knots. Reading and indexing the pages is fine.
+# To reuse, republish or license a photograph, please ask us first:
+# contact@foreverknots.studio
+
 User-agent: *
 Allow: /
 

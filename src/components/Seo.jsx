@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation, useMatch } from 'react-router-dom';
 import { INFO, FAQS, STORIES } from '../data';
+import { postBySlug } from '../blog/posts';
 import { cld } from '../utils/cloudinary';
 
 /* JSON-LD structured data (generated from data.js so it never drifts from the visible
@@ -86,6 +87,24 @@ function metaFor(pathname, storyId) {
       description: story.excerpt,
       path: `/stories/${story.id}`,
       image: ogImage(story.cover),
+    };
+  }
+  if (pathname.startsWith('/blog')) {
+    const post = postBySlug(pathname.replace(/\/+$/, '').slice('/blog/'.length));
+    if (post) {
+      return {
+        title: `${post.title} · foreverknots`,
+        description: post.description,
+        path: `/blog/${post.slug}`,
+        image: ogImage(post.cover.name),
+      };
+    }
+    return {
+      title: 'The Blog · foreverknots · Wedding Photography across India',
+      description:
+        'Planning guides from the foreverknots studio: pre-wedding locations in Kolkata, how a wedding day runs and what to ask before you book a photographer.',
+      path: '/blog',
+      image: SHARE_CARD,
     };
   }
   if (pathname.startsWith('/gallery')) {

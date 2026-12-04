@@ -26,6 +26,7 @@ export default function Foot({ onJump, onRoute, onTop }) {
               <li><button className="tlink" onClick={() => onJump('day')}>The wedding day</button></li>
               <li><button className="tlink" onClick={() => onJump('stories')}>Journal</button></li>
               <li><button className="tlink" onClick={() => onRoute('/gallery')}>Gallery</button></li>
+              <li><button className="tlink" onClick={() => onRoute('/blog')}>Blog</button></li>
               <li><button className="tlink" onClick={() => onJump('about')}>The studio</button></li>
               <li><button className="tlink" onClick={() => onJump('faq')}>Questions</button></li>
             </ul>
@@ -62,6 +63,13 @@ export default function Foot({ onJump, onRoute, onTop }) {
             </span>
           ))}
         </m.div>
+
+        <p className="foot__rights label">
+          Every photograph on this site is the copyright of Forever Knots. To use
+          one, please write to{' '}
+          <a className="tlink tlink--on" href={`mailto:${INFO.email}?subject=Permission to use a photograph`}>{INFO.email}</a>{' '}
+          first.
+        </p>
 
         <div className="foot__bot">
           <span className="label">&copy; {year} foreverknots</span>

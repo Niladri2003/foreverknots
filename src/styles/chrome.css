@@ -237,6 +237,7 @@ html.has-cursor :is(input[type="text"], input[type="email"], input[type="tel"], 
   color: var(--fg);
 }
 .foot__word .rw { padding-bottom: 0.12em; }
+.foot__rights { margin-top: 26px; max-width: 60ch; line-height: 1.6; }
 .foot__bot {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
   padding-top: 26px; margin-top: 26px;
