@@ -26,6 +26,7 @@ export default function WhatsAppFloat() {
           target="_blank"
           rel="noreferrer"
           aria-label="Message us on WhatsApp"
+          data-track="floating_button"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}

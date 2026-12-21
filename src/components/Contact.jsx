@@ -7,6 +7,7 @@ import SplitWords from './SplitWords';
 import Reveal from './Reveal';
 import { waLink } from '../utils/whatsapp';
 import { sendEnquiry } from '../utils/contact';
+import { track } from '../utils/analytics';
 import { EXPO, SILK } from '../utils/motion';
 
 const DATE_CHIPS = ['This winter', 'Spring 2027', 'Summer 2027', 'Autumn 2027', '2028', 'Still deciding'];
@@ -108,6 +109,7 @@ export default function Contact() {
     setSending(true);
     try {
       await sendEnquiry({ ...form, botcheck: botField, token: tsToken });
+      track('generate_lead', { wedding_when: form.date || 'unspecified', shoot_type: form.type || 'unspecified' });
       setSubmitted(true);
     } catch {
       setSendError("The note didn't go through. Try again in a moment, or send it on WhatsApp and we'll pick it up from there.");
