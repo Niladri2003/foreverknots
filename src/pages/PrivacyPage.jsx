@@ -1,10 +1,11 @@
 import { INFO } from '../data';
 import Reveal from '../components/Reveal';
 
-// Kept deliberately plain and honest: the site collects data only through the
-// contact form, uses no analytics/tracking, and leans on a few well-known
-// service providers. Update EFFECTIVE_DATE whenever the substance changes.
-const EFFECTIVE_DATE = '25 July 2026';
+// Kept deliberately plain and honest: the site collects data through the
+// contact form, measures usage with Clarity and Google Analytics, and leans on
+// a few well-known service providers. Update EFFECTIVE_DATE whenever the
+// substance changes (e.g. when advertising pixels are added).
+const EFFECTIVE_DATE = '21 December 2026';
 
 export default function PrivacyPage() {
   const mail = <a className="tlink tlink--on" href={`mailto:${INFO.email}`}>{INFO.email}</a>;
@@ -38,8 +39,8 @@ export default function PrivacyPage() {
               <strong>Information collected automatically.</strong> Our hosting
               provider keeps standard server logs (such as your IP address,
               browser type and the pages requested) to keep the site secure and
-              running. We also use a website-analytics tool to understand how the
-              site is used — see <strong>Analytics</strong> below. We do{' '}
+              running. We also use two website-analytics tools to understand how
+              the site is used — see <strong>Analytics</strong> below. We do{' '}
               <strong>not</strong> run advertising trackers, and we never sell
               your data.
             </p>
@@ -65,7 +66,7 @@ export default function PrivacyPage() {
               <li><strong>Netlify</strong> — hosts this website.</li>
               <li><strong>Amazon Web Services (SES)</strong> — delivers the emails sent from the enquiry form.</li>
               <li><strong>Cloudinary</strong> — serves the photographs you see on the site.</li>
-              <li><strong>Microsoft Clarity</strong> — helps us see how the site is used so we can improve it (see “Analytics” below).</li>
+              <li><strong>Microsoft Clarity</strong> and <strong>Google Analytics</strong> — help us see how the site is used so we can improve it (see “Analytics” below).</li>
             </ul>
             <p>
               If you contact us through WhatsApp or Instagram, those platforms
@@ -86,6 +87,18 @@ export default function PrivacyPage() {
               accessibility, not to identify you. Clarity is provided by Microsoft,
               which processes this data under its own{' '}
               <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">privacy statement</a>.
+            </p>
+            <p>
+              We also use <strong>Google Analytics</strong> to count visits and
+              see which pages and contact options are used most — for example,
+              that an enquiry was sent or a WhatsApp button was tapped, along with
+              the wedding season and type of shoot chosen on the form. It does not
+              receive your name, email, phone number or message. Google Analytics
+              uses cookies and collects device, browser and approximate-location
+              data; Google processes it under its own{' '}
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>,
+              and you can opt out with Google’s{' '}
+              <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">browser add-on</a>.
             </p>
 
             <h2>How long we keep it</h2>
